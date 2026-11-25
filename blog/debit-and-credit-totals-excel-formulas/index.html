@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f14">
+  <title>How to Check Debit and Credit Totals With Live Excel Formulas | Hao Studio</title>
+  <meta name="description" content="Check debit and credit totals in Excel with live formulas that skip balance rows, then cross-check the net against opening and closing balances.">
+  <link rel="canonical" href="https://haostudio.me/blog/debit-and-credit-totals-excel-formulas/">
+  <meta property="og:site_name" content="Hao Studio">
+  <meta property="og:title" content="How to Check Debit and Credit Totals With Live Excel Formulas">
+  <meta property="og:description" content="Check debit and credit totals in Excel with live formulas that skip balance rows, then cross-check the net against opening and closing balances.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haostudio.me/blog/debit-and-credit-totals-excel-formulas/">
+  <link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Check Debit and Credit Totals With Live Excel Formulas",
+  "description": "Check debit and credit totals in Excel with live formulas that skip balance rows, then cross-check the net against opening and closing balances.",
+  "datePublished": "2026-11-25",
+  "author": {
+    "@type": "Organization",
+    "name": "Hao Studio",
+    "url": "https://haostudio.me"
+  },
+  "mainEntityOfPage": "https://haostudio.me/blog/debit-and-credit-totals-excel-formulas/"
+}
+</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrap nav-in">
+      <a class="logo" href="https://haostudio.me">Hao <span>Studio</span></a>
+      <div class="nav-links">
+        <a href="https://haostudio.me">Shop</a>
+        <a href="../">Blog</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="wrap article-wrap">
+    <article>
+      <header class="article-header">
+        <a class="back" href="../">← All articles</a>
+        <h1>How to Check Debit and Credit Totals With Live Excel Formulas</h1>
+        <time datetime="2026-11-25">November 25, 2026</time>
+      </header>
+      <div class="article-body">
+<p>If you need to check debit and credit totals in Excel after a statement export, do not trust the total printed on the statement or a sum you typed in by hand. Build two live formulas, one over the debit column and one over the credit column, with ranges that cover transaction rows only. Then cross-check the net movement against the opening and closing balances. When the two layers disagree, the size of the disagreement tells you what kind of error to look for.</p>
+<p>In Hao Studio&#x27;s statement test, the export held 30 transactions. The totals layer and the row-by-row balance chain disagreed by exactly 10.00. That single number pointed at one altered entry rather than a broken export, and the row was flagged into a Checks and Needs Review list instead of being silently absorbed into the totals. The check works because each layer is calculated independently, so an error has to hide from both of them at once.</p>
+<h2>Why the printed total is not a check</h2>
+<p>A total printed on a bank statement describes the bank&#x27;s records. Your export is a copy of those records, and the copy is where errors enter. A row can drop out during a PDF conversion, a value can shift into the wrong column, or a page subtotal can arrive as if it were a transaction. If you compare the export&#x27;s total against the statement&#x27;s total and they match, you have checked one number. If they do not match, you still do not know which rows are wrong.</p>
+<p>There is a second trap inside the worksheet itself. Many exports carry their own total row at the foot of the table, and PDF extractions often keep the subtotal lines that appeared at page breaks. A formula drawn carelessly over the whole column adds those totals to the transactions, and the check passes or fails for a reason that has nothing to do with the bank&#x27;s data. The range is the check. Get the range wrong and the formula only certifies your selection.</p>
+<h2>Draw the range around transactions only</h2>
+<p>Start the debit and credit ranges on the first transaction row and end them on the last transaction row. Leave out the header row, the opening and closing balance cells, and any total or subtotal rows the export carried in. Keep the reported balance column out of both ranges entirely. A balance is a running result, not a movement, so adding balances into a debit or credit total mixes two different kinds of number.</p>
+<p>Work in a sheet where each transaction sits on its own row with the date, description, debit, credit, and reported balance in separate columns. If the export interleaves page headers or subtotal lines between transactions, move those lines out of the transaction block or mark them so the ranges can step around them. Inspect the rows at page boundaries first. That is where extraction artifacts collect, and a single subtotal hiding inside the range inflates one side of the check.</p>
+<p>Keep the opening and closing balances in their own labeled cells, outside the table. You will need them for the cross-check, and keeping them out of the summed ranges prevents the most common self-inflicted error: a total that quietly includes the balance it is supposed to verify.</p>
+<h2>Write the two formulas and keep them live</h2>
+<p>Put a plain SUM over the debit range in a labeled check cell, and a plain SUM over the credit range beside it. Label each cell with what it adds, so a reviewer can see which range belongs to which side. Resist pasting the results as values. A live formula recalculates when a corrected row lands, so the check stays valid while you repair the export. A pasted value freezes the check at the moment you copied it, including any error you had not found yet.</p>
+<p>Be careful with filtered ranges. If you filter the transaction block while investigating, a SUM still adds the hidden rows, while a subtotal function that skips hidden rows does not. Both behaviors are legitimate, but they answer different questions. For the totals check, you want every transaction row in the export, visible or not. Note next to the check cells which behavior you used, so the person reviewing your work is not left guessing why the visible rows add up to something else.</p>
+<p>Check that the amounts inside the ranges are numeric. A value that arrived as text looks identical on screen and contributes nothing to a SUM. If a total comes out lower than expected with no obvious missing row, test the suspect cells before you go hunting through the statement. Text-formatted amounts near page boundaries are a frequent cause.</p>
+<h2>Cross-check the net against the balances</h2>
+<p>With separate positive debit and credit columns, the net movement is total credits minus total debits. That net should equal the closing balance minus the opening balance. When the two figures agree, the totals layer and the balance layer support each other. When they disagree, subtract one from the other and read the difference before you touch anything.</p>
+<p>The difference is diagnostic. A difference equal to one transaction in the export usually means a dropped or duplicated row. A round difference, like the 10.00 in the statement test, points at a single entry whose amount was altered or keyed into the wrong place. A difference that matches a page subtotal means a subtotal line is still sitting inside one of your ranges. Each pattern sends you to a different place, which is why you calculate the difference instead of just noting that the check failed.</p>
+<p>Run this cross-check even when the row-by-row balance chain already passed. The chain verifies each printed transition. The totals verify that the set of rows is complete and added correctly. An export can pass one and fail the other, and the failure you skip is the one that reaches the books.</p>
+<div class="doc"><table><caption>The two check layers in the 30-transaction statement test</caption>
+<thead><tr><th scope="col">Check layer</th><th scope="col">What it compares</th><th scope="col">What it found</th></tr></thead>
+<tbody>
+<tr><td>Totals</td><td>Sum of debits and credits against the net balance movement</td><td>Disagreed with the balance chain by exactly 10.00</td></tr>
+<tr><td>Balance chain</td><td>Each row&#x27;s expected balance against the reported balance</td><td>Cornered the break to a single altered entry</td></tr>
+</tbody></table></div>
+<h2>When the totals disagree, flag the row instead of forcing the total</h2>
+<p>Do not edit an amount to make the totals agree. Forcing the check destroys the evidence it produced. Walk the balance chain to the row where the expected balance stops matching the reported one, and compare that row against the original statement page. Keep a reference to the source page or export row beside the flagged entry, so the reviewer can find the original line without searching by description.</p>
+<p>Record the flagged row in a Checks or Needs Review list with the size of the difference and what you found. In the statement test, the 10.00 break was recorded as an exception for review rather than adjusted away, which kept the export honest about its own coverage. If a page of the statement is unreadable, record that as an exception too. A totals check run over incomplete coverage should say so, in the sheet, where the next person will see it.</p>
+<p>Once the corrected row is in place, let the live formulas recalculate and run the cross-check again. Keep the original flagged version in your notes. The trail from failed check to flagged row to corrected export is what makes the final totals believable to someone who was not in the room. If you would rather hand the whole pass to someone else, the reconciliation service runs this totals check and the balance chain together and returns the export with every flagged row documented.</p>
+      </div>
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Need help reconciling your files?</h2>
+        <a class="btn" data-money-page href="https://www.fiverr.com/hao315/merge-and-reconcile-your-excel-or-csv-files-into-one-accurate-report">Get Excel reconciliation help</a>
+      </section>
+    </article>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul>
+        <li><a href="../how-to-reconcile-a-bank-statement-in-excel/">How to Reconcile a Bank Statement in Excel</a></li>
+        <li><a href="../pdf-bank-statement-to-excel/">Convert a PDF Bank Statement to Excel and Verify the Result</a></li>
+      </ul>
+    </section>
+    <div class="store-cta"><a class="btn ghost" href="https://haostudio.me">Explore the Hao Studio store</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>Hao Studio</span>
+      <a href="https://haostudio.me">Visit the store</a>
+    </div>
+  </footer>
+</body>
+</html>
