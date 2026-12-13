@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f14">
+  <title>How to Find a Missing Bank Transaction in a Spreadsheet | Hao Studio</title>
+  <meta name="description" content="Find a missing bank transaction in a spreadsheet by narrowing the balance break and checking the PDF for a skipped row, missing page, or duplicate.">
+  <link rel="canonical" href="https://haostudio.me/blog/how-to-find-a-missing-bank-transaction-in-a-spreadsheet/">
+  <meta property="og:site_name" content="Hao Studio">
+  <meta property="og:title" content="How to Find a Missing Bank Transaction in a Spreadsheet">
+  <meta property="og:description" content="Find a missing bank transaction in a spreadsheet by narrowing the balance break and checking the PDF for a skipped row, missing page, or duplicate.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haostudio.me/blog/how-to-find-a-missing-bank-transaction-in-a-spreadsheet/">
+  <link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Find a Missing Bank Transaction in a Spreadsheet",
+  "description": "Find a missing bank transaction in a spreadsheet by narrowing the balance break and checking the PDF for a skipped row, missing page, or duplicate.",
+  "datePublished": "2026-12-09",
+  "author": {
+    "@type": "Organization",
+    "name": "Hao Studio",
+    "url": "https://haostudio.me"
+  },
+  "mainEntityOfPage": "https://haostudio.me/blog/how-to-find-a-missing-bank-transaction-in-a-spreadsheet/"
+}
+</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrap nav-in">
+      <a class="logo" href="https://haostudio.me">Hao <span>Studio</span></a>
+      <div class="nav-links">
+        <a href="https://haostudio.me">Shop</a>
+        <a href="../">Blog</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="wrap article-wrap">
+    <article>
+      <header class="article-header">
+        <a class="back" href="../">← All articles</a>
+        <h1>How to Find a Missing Bank Transaction in a Spreadsheet</h1>
+        <time datetime="2026-12-09">December 9, 2026</time>
+      </header>
+      <div class="article-body">
+<p>To find a missing bank transaction in a spreadsheet, use the first unexplained break in the running balance to narrow the search. Mark the last transaction before the break and the first transaction that shows it. Find both in the original PDF, then tick off the lines between and around them against the spreadsheet. The unmatched source line tells you what the spreadsheet omitted.</p>
+<p>Read the two sides of the gap before deciding what happened. A skipped line may leave the surrounding transactions in the right order. A missing page leaves a break in source coverage. A copied row can occupy the place where a different transaction belongs, so the visible row count can still look right. Match source lines to spreadsheet rows individually to tell these cases apart.</p>
+<h2>Mark the last good row and the first break</h2>
+<p>Use a copy of the export and keep it in statement order. If the working sheet was sorted by date or description, go back to the original export order or use the source positions to restore it. Transactions on the same date can appear in a particular order in the PDF, and the running balance belongs to that order. Keep the original row identifiers visible even if you add a review column to the copy.</p>
+<p>Start at the first point where the movement implied by adjacent balances disagrees with the transaction shown. Note the last row whose transition checks out and the first row whose transition fails. If the first transaction is already flagged, use the statement opening balance as the starting boundary. Write down the descriptions, dates, amounts, and available source references on both sides. This gives you a short interval to inspect even when the spreadsheet row carrying the exception is itself correct.</p>
+<p>Keep the amount and direction of the break in your notes. In Hao Studio&#x27;s test of a 30-transaction statement export, the balance chain exposed an erroneous entry that put it out by +10.00. Checks and Needs Review recorded the exception for manual inspection. The amount identified a discrepancy to investigate. The source line was still needed to determine what the export had done with that entry.</p>
+<h2>Match the boundary rows against the PDF</h2>
+<p>Locate the last matching row in the PDF by its reference or by a combination of date, description, amount, and debit or credit direction. Locate the next boundary the same way. When there are repeated descriptions, use their position relative to nearby transactions or compare the reported balance shown with each entry where available. A search result for the right amount can land on another payment, so confirm what precedes and follows it before accepting the match.</p>
+<p>Read forward from the last confirmed PDF row. For each transaction, put a tick beside its matching spreadsheet row and record the source page and line or transaction reference. Use each spreadsheet row only once. At the end of the interval, look for a PDF transaction without a tick and a spreadsheet row without a source match. If the boundary row does not match either, extend the review to the next source line you can place confidently. The goal is to bracket the discrepancy with verified matches on both sides.</p>
+<div class="doc"><table><caption>Evidence that distinguishes the likely causes</caption>
+<thead><tr><th scope="col">Suspected cause</th><th scope="col">What to confirm in the PDF and spreadsheet</th></tr></thead>
+<tbody>
+<tr><td>Skipped transaction line</td><td>A source transaction sits between matching neighbors and has no spreadsheet row.</td></tr>
+<tr><td>Missing page</td><td>The PDF contains transaction lines on a page absent from the matched export.</td></tr>
+<tr><td>Duplicate occupying the missing row&#x27;s place</td><td>An export row repeats a source match already used, while another source line has no match.</td></tr>
+<tr><td>Incorrect entry</td><td>The source and export occupy the same position, and a field differs on comparison.</td></tr>
+</tbody></table></div>
+<h2>Confirm a skipped line on the same page</h2>
+<p>When both boundary transactions appear on the same PDF page, read every transaction line between them in order. If the PDF shows a distinct transaction with no corresponding spreadsheet entry, check whether the spreadsheet put any part of that line into an adjacent row. A description may wrap onto another printed line, so identify the actual transaction using the amount and field layout. Mark the omitted source transaction and save its position between the confirmed neighbors.</p>
+<p>If every transaction in the interval has a spreadsheet counterpart, compare the fields on those matches. An incorrect amount, debit or credit direction, or reported balance can explain the same break without an omission. Keep that finding with the original row. A reviewer should be able to see whether the evidence calls for restoring a line or correcting a field at an existing position.</p>
+<h2>Confirm an entire missing page</h2>
+<p>If the boundary transactions land on different PDF pages, inspect the pages between them and the edges of the boundary pages. Compare the file&#x27;s page positions with any page references or coverage notes in the export. Confirm whether the suspected page contains transactions that have no counterparts. Some intervening pages contain summaries or other statement material, so a jump in page references alone leaves the omission unconfirmed.</p>
+<p>In the Hao Studio test, PDF page 4 was an image-only scan without a text layer. The converter marked the page as an exception in Checks and Needs Review, and the coverage check returned <code>FAIL</code> as designed. Use a finding like that to go directly to the flagged page and establish which source lines sit outside the export. Record the affected page with the gap so someone reviewing the case has the full location.</p>
+<h2>Confirm a duplicate that hides the omission</h2>
+<p>When the number of rows looks right but the balance breaks, compare the source and export assignments. Look for spreadsheet entries that both map to the same PDF line and a different PDF line that remains unmatched. Two legitimate transactions can have the same date and amount. Use their references, neighboring rows, and any running balances on the source to decide whether the entries occupy distinct source positions. Keep both the duplicated source match and the missing source location in your notes.</p>
+<p>A substituted row can also preserve the apparent movement over the interval if the amounts happen to match. If a source page or transaction is already suspected, use the page references and one-to-one matching even when the running balance gives no obvious break. The balance is a way to narrow the search. The PDF tells you whether each transaction is represented in the export.</p>
+<h2>Leave a traceable correction</h2>
+<p>Describe the finding in the review log with the source page, boundary rows, missing transaction reference, and any duplicate row that needs attention. Apply the correction in a working copy using the original PDF. Then check the restored row and its neighbors against the source and rerun the balance check over the affected interval. If you recalculate totals, confine the range to transaction amounts. The balance column holds rolling values, and including a balance or a statement total as a transaction can count activity again.</p>
+<p>Keep the original export and the correction note together so someone else can repeat the check. When the source evidence is incomplete, leave the gap open and record the last confirmed location. For a workbook that surfaces review exceptions as you work through an export, use StatementCheck and keep the original PDF handy for the final match.</p>
+      </div>
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Want to verify your own statement export?</h2>
+        <a class="btn" data-money-page href="https://www.creem.io/product/prod_aAiByVAcqsTfVxlLkHfJC">Get StatementCheck</a>
+      </section>
+    </article>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul>
+        <li><a href="../how-to-reconcile-a-bank-statement-in-excel/">How to Reconcile a Bank Statement in Excel</a></li>
+        <li><a href="../pdf-bank-statement-to-excel/">Convert a PDF Bank Statement to Excel and Verify the Result</a></li>
+      </ul>
+    </section>
+    <div class="store-cta"><a class="btn ghost" href="https://haostudio.me">Explore the Hao Studio store</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>Hao Studio</span>
+      <a href="https://haostudio.me">Visit the store</a>
+    </div>
+  </footer>
+</body>
+</html>
