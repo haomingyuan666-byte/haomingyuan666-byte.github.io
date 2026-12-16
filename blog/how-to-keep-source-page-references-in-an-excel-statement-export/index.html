@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f14">
+  <title>How to Keep Source Page References in an Excel Statement Export | Hao Studio</title>
+  <meta name="description" content="Keep a source PDF page on each transaction and exception so reviewers can trace rows back to the original statement after sorting or filtering.">
+  <link rel="canonical" href="https://haostudio.me/blog/how-to-keep-source-page-references-in-an-excel-statement-export/">
+  <meta property="og:site_name" content="Hao Studio">
+  <meta property="og:title" content="How to Keep Source Page References in an Excel Statement Export">
+  <meta property="og:description" content="Keep a source PDF page on each transaction and exception so reviewers can trace rows back to the original statement after sorting or filtering.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haostudio.me/blog/how-to-keep-source-page-references-in-an-excel-statement-export/">
+  <link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Keep Source Page References in an Excel Statement Export",
+  "description": "Keep a source PDF page on each transaction and exception so reviewers can trace rows back to the original statement after sorting or filtering.",
+  "datePublished": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "Hao Studio",
+    "url": "https://haostudio.me"
+  },
+  "mainEntityOfPage": "https://haostudio.me/blog/how-to-keep-source-page-references-in-an-excel-statement-export/"
+}
+</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrap nav-in">
+      <a class="logo" href="https://haostudio.me">Hao <span>Studio</span></a>
+      <div class="nav-links">
+        <a href="https://haostudio.me">Shop</a>
+        <a href="../">Blog</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="wrap article-wrap">
+    <article>
+      <header class="article-header">
+        <a class="back" href="../">← All articles</a>
+        <h1>How to Keep Source Page References in an Excel Statement Export</h1>
+        <time datetime="2026-12-16">December 16, 2026</time>
+      </header>
+      <div class="article-body">
+<p>Keep source page references in an Excel statement export by storing a <code>Source PDF Page</code> value on each transaction row. Use a page number a reviewer can enter in the original PDF viewer, and include a file identifier when the workbook covers several statements. Give page exceptions the same kind of reference in the review list so a reviewer can open the source even when the page produced no transaction rows.</p>
+<p>Treat the page number as part of the transaction record. It should travel with the amount, date, and description when the sheet is sorted, filtered, or copied. When you hand off the workbook, tell the reviewer which PDF to open and how your page numbers correspond to the viewer&#x27;s page counter. They can then start from a flagged row and go straight to the relevant page.</p>
+<h2>Define which page number the column uses</h2>
+<p>Use the page&#x27;s position in the original PDF as the main value. Open the file in the viewer the reviewer is likely to use and compare the page counter with any number printed on the statement. A cover sheet or an attachment can appear before the printed statement begins. If those numbers differ, label the main column <code>Source PDF Page</code> and keep the printed number in a separate <code>Printed Page Label</code> column when it helps the reviewer recognize the page.</p>
+<p>Write the convention in the workbook notes. Tell the reviewer to use the original file&#x27;s physical page position, including any front matter, and to use the printed label as a cross-check where available. Viewers can display document labels in their navigation fields, so check how the value will be used. The point of documenting the convention is to give the reviewer a reliable way to reach the page even when their viewer labels it differently.</p>
+<p>If you work from a copy with pages removed or reordered, keep the reference to the original file. Record how the working copy maps to it before assigning page numbers. When a replacement PDF arrives, give it a distinct file identifier. The same page value may then point to different content in the two files, and the file identifier tells a reviewer which version supports the row.</p>
+<h2>Keep the reference on every transaction row</h2>
+<p>Fill the source page as you create or annotate each row. Use a separate cell on each row, including when several transactions come from the same page. A merged label above a block of rows can lose its connection to the transactions after a filter or a paste. A page value beside each transaction remains visible when a reviewer sees only a subset of the statement.</p>
+<p>For a transaction that continues onto another page, write down a consistent convention. A practical primary reference is the page containing the transaction date and the start of the description. Add a <code>Continuation Page</code> or a short source note when the rest of the entry appears later. This gives the reviewer a reliable starting point and records where to find the amount or other fields if the printed line spans a page break.</p>
+<p>Keep the source page alongside the transaction when exporting into another tab or workbook. If you filter the table to send only flagged entries, include the file identifier and page columns in the resulting view. Add a transaction reference, when the PDF provides one, or retain enough identifying fields for the reviewer to find the line after reaching the page. The page locates the area of the document, while the transaction details distinguish nearby entries.</p>
+<h2>Give page exceptions their own references</h2>
+<p>In Hao Studio&#x27;s test of a 30-transaction statement export, a balance check detected an erroneous entry that shifted the chain by +10.00. Checks and Needs Review recorded the discrepancy for manual inspection. The same test had an image-only scan with no text layer on PDF page 4. The converter flagged that page in Checks and Needs Review, and the coverage check returned <code>FAIL</code> as designed.</p>
+<div class="doc"><table><caption>Source references for transaction and page exceptions</caption>
+<thead><tr><th scope="col">Record type</th><th scope="col">What the reviewer needs</th><th scope="col">What the test showed</th></tr></thead>
+<tbody>
+<tr><td>Transaction exception</td><td>Source file, source page, and transaction details</td><td>Checks and Needs Review flagged the balance discrepancy for manual inspection.</td></tr>
+<tr><td>Page exception</td><td>Source file, page position, and coverage status</td><td>PDF page 4 was recorded as an exception and coverage returned FAIL.</td></tr>
+</tbody></table></div>
+<p>Record an exception at page level when the page has no usable transaction rows. Give it the same <code>Source File</code> and <code>Source PDF Page</code> fields used in the transaction table, along with a short description of what happened. Keep it visible in the review list even if the transaction sheet has no matching row. The page reference is what lets someone find the source material from that exception entry.</p>
+<p>For transaction exceptions, also carry the transaction details or a stable row identifier into the review list. If the list links to a row in the workbook, show the file and PDF page as text next to the link. A reviewer can then work from a copied list of exceptions or from a workbook whose tabs have been reorganized.</p>
+<p>Plan for a reviewer to receive the exception list on its own. Give each visible item enough information to open the statement without asking which export tab it came from. If you add a clickable PDF link, keep the file identifier and page position beside it. A link may open the file at a different page or depend on a folder the recipient cannot access. The visible reference still gives the recipient a page to navigate to once they have the original file. Keep any note about a continuation with the exception when you share the list.</p>
+<h2>Follow a reference back to the original PDF</h2>
+<p>Start with the source identifier on the flagged item and open that file. Navigate to the stored page position, check the printed label if the workbook includes it, and match the transaction using its date, amount, description, or reference. When similar entries appear on the same page, match the visible fields together and record which line supports the finding. For a page exception, confirm that the viewer is showing the recorded page and attach your observation to that page entry.</p>
+<p>If you correct a transaction after reviewing the PDF, keep the source reference with the corrected row and add the review outcome to the exception record. If the initial reference points to the wrong page, update it with the location you verified and leave a note explaining the correction. A later reviewer should be able to reopen the same source and see which row or page you used to resolve the issue.</p>
+<h2>Check the references before handing off the workbook</h2>
+<p>Sort or filter a review copy and verify that a flagged row still points to the same file and page. Open the PDF using the workbook&#x27;s instructions and confirm that the stored fields lead to the intended transaction. Repeat the check for a page exception from the review list. This exercises both routes a reviewer may follow and makes missing file identifiers or ambiguous page numbering visible before the handoff.</p>
+<p>Keep the original PDFs and their identifiers available to the people reviewing the workbook. Include the page convention and tell them where the transaction and page exceptions are recorded. If you use StatementCheck to verify an export, keep those source references with its review findings so each item can be traced back to the supporting page.</p>
+      </div>
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Want to verify your own statement export?</h2>
+        <a class="btn" data-money-page href="https://www.creem.io/product/prod_aAiByVAcqsTfVxlLkHfJC">Get StatementCheck</a>
+      </section>
+    </article>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul>
+        <li><a href="../pdf-bank-statement-to-excel/">Convert a PDF Bank Statement to Excel and Verify the Result</a></li>
+        <li><a href="../how-to-find-a-missing-bank-transaction-in-a-spreadsheet/">How to Find a Missing Bank Transaction in a Spreadsheet</a></li>
+      </ul>
+    </section>
+    <div class="store-cta"><a class="btn ghost" href="https://haostudio.me">Explore the Hao Studio store</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>Hao Studio</span>
+      <a href="https://haostudio.me">Visit the store</a>
+    </div>
+  </footer>
+</body>
+</html>
