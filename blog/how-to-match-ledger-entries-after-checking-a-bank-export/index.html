@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f14">
+  <title>How to Match Ledger Entries After Checking a Bank Export | Hao Studio</title>
+  <meta name="description" content="Match checked bank rows to ledger entries, document split and grouped payments, and track timing differences and open items for review.">
+  <link rel="canonical" href="https://haostudio.me/blog/how-to-match-ledger-entries-after-checking-a-bank-export/">
+  <meta property="og:site_name" content="Hao Studio">
+  <meta property="og:title" content="How to Match Ledger Entries After Checking a Bank Export">
+  <meta property="og:description" content="Match checked bank rows to ledger entries, document split and grouped payments, and track timing differences and open items for review.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haostudio.me/blog/how-to-match-ledger-entries-after-checking-a-bank-export/">
+  <link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Match Ledger Entries After Checking a Bank Export",
+  "description": "Match checked bank rows to ledger entries, document split and grouped payments, and track timing differences and open items for review.",
+  "datePublished": "2026-12-23",
+  "author": {
+    "@type": "Organization",
+    "name": "Hao Studio",
+    "url": "https://haostudio.me"
+  },
+  "mainEntityOfPage": "https://haostudio.me/blog/how-to-match-ledger-entries-after-checking-a-bank-export/"
+}
+</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrap nav-in">
+      <a class="logo" href="https://haostudio.me">Hao <span>Studio</span></a>
+      <div class="nav-links">
+        <a href="https://haostudio.me">Shop</a>
+        <a href="../">Blog</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="wrap article-wrap">
+    <article>
+      <header class="article-header">
+        <a class="back" href="../">← All articles</a>
+        <h1>How to Match Ledger Entries After Checking a Bank Export</h1>
+        <time datetime="2026-12-23">December 23, 2026</time>
+      </header>
+      <div class="article-body">
+<p>To match ledger entries after checking a bank export, start with the same account and currency, then use the amount and direction to find candidate entries. Use the dates and supporting references to decide which entries belong together. Give each accepted match a reference you can trace on both sides. Keep the match status and the timing difference in separate columns so a reviewer can see what cleared and what still needs work.</p>
+<p>Work from the reviewed export and a ledger copy for the corresponding cash account. Keep the original dates and amounts in their own fields. When a bank payment settles several ledger items, or several bank payments settle a single ledger item, record the amounts allocated to each match. This gives you a way to see what remains open without changing either source record.</p>
+<h2>Mark which bank rows are available for matching</h2>
+<p>Bring the bank export&#x27;s open exceptions into view before you begin. In Hao Studio&#x27;s test of a 30-transaction statement export, a balance check detected a faulty entry that shifted the chain by +10.00. The check recorded the discrepancy in Checks and Needs Review for manual inspection. PDF page 4 in the same test was an image-only scan without a text layer. Checks and Needs Review recorded the page as an exception, and coverage returned <code>FAIL</code> as designed.</p>
+<p>In a matching worksheet, give any review item that affects coverage or the amount its own status. Where the coverage issue leaves a bank page unavailable, attach its source page reference to the open review record. Keep the matching work on verified rows available to the reviewer, with the unresolved source issue visible beside it. This lets the reviewer see which ledger entries may still need bank evidence before the period can close.</p>
+<h2>Choose the matching order by the evidence you have</h2>
+<p>Filter to the relevant account and currency. Use a reliable transaction identifier first when it appears in both records, then check that direction and amount agree. When there is no shared reference, use amount and direction to make the candidate list. Use a plausible date window around the bank posting date to narrow it. Ledger posting dates and bank posting dates can differ, so keep both visible while you decide.</p>
+<p>If the same amount recurs, narrow the list by date, counterparty, description, and any underlying invoice or payment reference. You can filter by date first in a dense list of repeated amounts, then check the exact amount and direction within that window. Keep ambiguous candidates open until you have evidence that ties the entries together. If you pick a candidate strictly because it is the closest date, a later transaction with the same amount can be left without its correct match.</p>
+<p>Record the bank row reference and ledger entry reference for each accepted match. Keep the bank amount and the applied ledger amount visible, along with both posting dates. If a bank reference identifies a batch, retain it alongside the ledger references used to explain the batch. A reviewer should be able to open the underlying records and follow the same decision without relying on a row&#x27;s current position in the spreadsheet.</p>
+<h2>Allocate one-to-many and many-to-one matches</h2>
+<p>When one bank movement pays several ledger entries, give the group a match ID and list each ledger entry with the amount applied to it. Use supporting evidence such as a remittance list to establish which entries the payment settled. Confirm that the applied amounts total the bank movement and record any unapplied balance separately. Keep the original bank row intact so the group can always be traced back to the statement.</p>
+<p>When several bank movements settle a single ledger entry, record each bank row and its applied amount against that entry. Keep the ledger entry open for the unpaid or uncollected portion until the allocations cover it. If you use a separate allocation sheet, give each allocation a bank row ID, ledger entry ID, match ID, and applied amount. Check whether any bank row or ledger balance has already been used before adding a new allocation.</p>
+<p>A group that adds up still needs an explanation of why the entries belong together. Look for a payment reference, deposit list, or another record that supports the grouping. If a fee or adjustment explains a difference, give it its own documented line when there is evidence for it. Leave a residual open when the supporting records do not explain it, and identify which group needs review.</p>
+<h2>Keep match status and timing in separate columns</h2>
+<p>Use <code>Match Status</code> for the state of the reconciliation. Set it to <code>Matched</code> when the evidence and amounts agree, <code>Partially Matched</code> when part of the amount remains open, and <code>Open</code> when a row has no confirmed counterpart. You can use <code>Needs Review</code> for a source exception or an ambiguous match. Define these labels in the workbook and use them consistently from period to period.</p>
+<p>Use <code>Timing State</code> to describe which side has posted. An item already entered in the ledger may still be awaiting bank clearance. A bank debit may already be visible while the ledger entry is still missing. Record the dated side, the supporting reference, and what should appear next. For a bank debit without a ledger entry, confirm what the debit represents and route it for recording or investigation. The missing posting stays visible while that work is pending.</p>
+<p>For a match that crosses a period boundary, keep the earlier review record tied to the later clearing entry. Record the bank posting date as shown on the statement and the ledger posting date as shown in the ledger. Add a review note explaining which period the open item was carried from and when the counterpart appeared. If the counterpart clears only part of the item, close only that allocation and carry forward the remainder. The next reviewer can trace the movement across periods from the original references and see exactly which part still needs attention.</p>
+<div class="doc"><table><caption>Match status and timing fields to keep side by side</caption>
+<thead><tr><th scope="col">What you can verify</th><th scope="col">Match Status</th><th scope="col">Timing State</th><th scope="col">What to record</th></tr></thead>
+<tbody>
+<tr><td>Bank and ledger entries agree</td><td>Matched</td><td>Both posted</td><td>Both references and the match ID</td></tr>
+<tr><td>Ledger entry exists and bank clearance is pending</td><td>Open</td><td>Ledger posted, bank pending</td><td>Ledger reference and evidence of the payment or deposit</td></tr>
+<tr><td>Bank debit exists and ledger entry is missing</td><td>Open</td><td>Bank posted, ledger pending</td><td>Bank reference and the follow-up to identify or record it</td></tr>
+<tr><td>A documented allocation covers only part of the entry</td><td>Partially Matched</td><td>Record the posting state for the open portion</td><td>Applied amount, residual, and allocation references</td></tr>
+</tbody></table></div>
+<h2>Leave unresolved items ready for the next review</h2>
+<p>Keep an open-items list with the bank or ledger reference, open amount, relevant dates, last action, and person responsible for following up. Link any page-level issue that limits the evidence. When you carry an item forward, keep its original reference and date and add the next review date separately. A later reviewer can then distinguish a carried item from a transaction appearing for the first time.</p>
+<p>At the end of the review, filter for open and partially matched entries. Confirm that each item still has a traceable reference and a next action. Save the matched records and the open list together so the next reviewer can see the state of the work at the handoff. If you need reconciliation help, share the checked bank export, ledger scope, and any allocation or timing records that explain the open items.</p>
+      </div>
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Need help reconciling your files?</h2>
+        <a class="btn" data-money-page href="https://www.fiverr.com/hao315/merge-and-reconcile-your-excel-or-csv-files-into-one-accurate-report">Get Excel reconciliation help</a>
+      </section>
+    </article>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul>
+        <li><a href="../how-to-reconcile-a-bank-statement-in-excel/">How to Reconcile a Bank Statement in Excel</a></li>
+        <li><a href="../debit-and-credit-totals-excel-formulas/">How to Check Debit and Credit Totals With Live Excel Formulas</a></li>
+      </ul>
+    </section>
+    <div class="store-cta"><a class="btn ghost" href="https://haostudio.me">Explore the Hao Studio store</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>Hao Studio</span>
+      <a href="https://haostudio.me">Visit the store</a>
+    </div>
+  </footer>
+</body>
+</html>
