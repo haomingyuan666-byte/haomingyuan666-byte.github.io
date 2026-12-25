@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d161b">
+  <meta name="description" content="拆开一封圣诞来信，走进为你亮灯的客厅。">
+  <title>冬夜来信 · 客厅信件</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:,">
+  <script type="module" src="three-entry.js"></script>
+  <script defer src="particles.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="experience" id="experience" data-act="envelope">
+    <div class="winter-background" aria-hidden="true"></div>
+    <div class="night-shade" aria-hidden="true"></div>
+    <header class="masthead">
+      <div class="brand"><span aria-hidden="true">✦</span> 冬夜来信</div>
+      <ol class="progress" aria-label="体验进度">
+        <li aria-current="step"><span>信封</span></li><li><span>信件</span></li>
+        <li><span>星树</span></li><li><span>客厅</span></li><li><span>烟花</span></li>
+      </ol>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-label="关闭声音" aria-pressed="false" hidden>
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </header>
+    <canvas class="particle-layer" id="particles" aria-hidden="true"></canvas>
+    <p id="load-status" class="load-status" role="status">正在准备来信…</p>
+    <noscript><p class="load-status">请在支持 JavaScript 的浏览器中打开这封信。</p></noscript>
+
+    <section class="act envelope-act" id="act-envelope" aria-labelledby="envelope-heading" hidden>
+      <div class="envelope-intro">
+        <h1 id="envelope-heading">给你留了一盏灯</h1>
+        <p>也留了一封圣诞来信。</p>
+      </div>
+      <button class="envelope" id="envelope" type="button" aria-label="拆开火漆信封">
+        <span class="envelope-inside"></span>
+        <span class="envelope-note" aria-hidden="true"></span>
+        <span class="envelope-pocket"></span>
+        <span class="envelope-flap"></span>
+        <span class="envelope-border"></span>
+        <span class="wax-seal" id="wax-seal" aria-hidden="true">✳</span>
+        <span class="envelope-address"><em>To</em> <span data-field="recipient"></span></span>
+        <span class="envelope-postmark" aria-hidden="true"><span>25</span><small>DEC</small></span>
+      </button>
+      <button class="pill pill-light envelope-cta" id="open-envelope" type="button">拆开来信 <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="act letter-act" id="act-letter" aria-labelledby="letter-heading" hidden>
+      <article class="letter-paper">
+        <div class="letter-head">
+          <span class="letter-decoration" aria-hidden="true">✦</span>
+          <h2 id="letter-heading"><span data-field="recipient"></span>，</h2>
+        </div>
+        <div class="letter-scroll" id="letter-scroll" tabindex="0" aria-label="信件正文">
+          <div class="letter-body" id="letter-body"></div>
+          <div class="letter-signoff" id="letter-signoff">
+            <span data-field="sender"></span>
+            <small data-field="letterDate"></small>
+          </div>
+        </div>
+      </article>
+      <button class="pill pill-light" id="continue-letter" type="button" hidden>继续 <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="act tree-act" id="act-tree" aria-labelledby="tree-heading" hidden>
+      <h2 id="tree-heading" class="sr-only">星光成树</h2>
+      <div class="tree-caption">
+        <p id="tree-message" role="status"></p>
+        <p id="tree-blessing" class="blessing" data-field="blessing" hidden></p>
+      </div>
+      <div class="tree-actions">
+        <button class="pill pill-light" id="enter-room" type="button" hidden>走进客厅 <span aria-hidden="true">→</span></button>
+        <button class="text-button" id="skip-tree" type="button" hidden>跳过动画</button>
+      </div>
+    </section>
+
+    <section class="act room-act" id="act-room" aria-labelledby="room-heading" hidden>
+      <div class="room-frame" id="room-frame">
+        <div class="room-picture" id="room-picture">
+          <img class="room-art" id="room-art" alt="暖光客厅，圣诞树旁堆着礼物，壁炉上方挂着相框，拱窗外下着雪">
+          <div class="wall-wash" aria-hidden="true"></div>
+          <div class="fire-glow" aria-hidden="true"></div>
+          <div class="tree-photos" id="tree-photos" aria-hidden="true"></div>
+          <div class="room-frame-photo"><img id="room-frame-photo" alt=""></div>
+          <div class="room-sign" data-field="signText"></div>
+          <div class="hotspots" id="hotspots" aria-label="客厅热点">
+            <button type="button" data-hotspot="tree"><span aria-hidden="true">+</span>圣诞树</button>
+            <button type="button" data-hotspot="window"><span aria-hidden="true">+</span>拱窗</button>
+            <button type="button" data-hotspot="frame"><span aria-hidden="true">+</span>相框</button>
+            <button type="button" data-hotspot="fireplace"><span aria-hidden="true">+</span>壁炉</button>
+            <button type="button" data-hotspot="gift"><span aria-hidden="true">+</span>礼物</button>
+          </div>
+        </div>
+      </div>
+      <div class="room-vignette" aria-hidden="true"></div>
+      <div class="room-heading">
+        <h2 id="room-heading">灯亮着，进来坐</h2>
+        <p>点亮标记，看看我留下了什么。</p>
+      </div>
+      <div class="room-footer" id="room-footer">
+        <span id="room-progress" aria-live="polite">已探索 0 / 5</span>
+        <button id="start-finale" class="pill pill-light" type="button">去看烟花 <span aria-hidden="true">→</span></button>
+      </div>
+      <aside class="room-detail" id="room-detail" aria-labelledby="detail-title" hidden>
+        <div class="detail-head">
+          <h3 id="detail-title"></h3>
+          <button class="icon-button" id="close-detail" type="button" aria-label="返回客厅">×</button>
+        </div>
+        <p class="detail-copy" id="detail-copy"></p>
+        <div id="detail-content"></div>
+      </aside>
+    </section>
+
+    <section class="act finale-act" id="act-finale" aria-labelledby="finale-heading" hidden>
+      <div class="finale-copy">
+        <span class="finale-star" aria-hidden="true">✦</span>
+        <h2 id="finale-heading" data-field="ending"></h2>
+        <p id="days-together" class="days-together" hidden></p>
+        <p class="finale-signature">寄信人 <span data-field="sender"></span></p>
+        <button class="pill pill-outline" id="replay" type="button"><span aria-hidden="true">↻</span> 再读一次</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
