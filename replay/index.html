@@ -7,6 +7,7 @@
   <meta name="description" content="免费的 Windows K 线回放训练器。逐根回放加密行情，导入本机通达信 A 股数据，练习双盲、错题局并查看成绩单。">
   <link rel="canonical" href="https://haostudio.me/replay/">
   <link rel="stylesheet" href="./replay.css">
+  <script defer src="./replay.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -34,16 +35,25 @@
           <figcaption>加密回放 · 软件界面实拍</figcaption>
         </figure>
       </div>
+      <a class="scroll-cue" href="#features">向下浏览 <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="wrap section" id="features" aria-labelledby="features-title">
       <h2 id="features-title">从开局到复盘</h2>
-      <div class="feature-grid">
+      <div class="feature-carousel" role="group" aria-roledescription="轮播" aria-labelledby="features-title">
+      <div class="feature-track" id="feature-slides">
         <article><a href="./media/blind.png"><img loading="lazy" src="./media/blind.png" alt="双盲局以相对坐标显示 K 线"></a><h3>双盲训练</h3><p>随机抽取历史片段，隐藏品种和日期，结算后揭晓。</p></article>
         <article><a href="./media/mistake.png"><img loading="lazy" src="./media/mistake.png" alt="错题局的原始入场参考和回放界面"></a><h3>错题局</h3><p>从亏损交易前重新开局，同一段行情再做一次决定。</p></article>
         <article><a href="./media/scorecard.png"><img loading="lazy" src="./media/scorecard.png" alt="成绩单中的胜率、平均 R、盈亏比和 R 分布"></a><h3>训练成绩单</h3><p>按品种或模式筛选胜率、平均 R 和盈亏比，支持导出训练记录。</p></article>
         <article><a href="./media/tdx.png"><img loading="lazy" src="./media/tdx.png" alt="导入本地通达信数据后的 A 股 1 分钟主图和观察图"></a><h3>A 股通达信导入</h3><p>导入本机日线、5 分钟线或 1 分钟线，按真实规则或自由模式训练。</p></article>
         <article><a href="./media/contracts.png"><img loading="lazy" src="./media/contracts.png" alt="历史持仓量、资金费率、多空比和大户持仓比与 K 线对齐"></a><h3>历史合约数据</h3><p>把持仓量、资金费率和多空比与 K 线对齐，观察当时的合约仓位变化。</p></article>
+      </div>
+        <div class="feature-controls" hidden>
+          <button type="button" class="feature-arrow" data-step="-1" aria-controls="feature-slides" aria-label="上一项">←</button>
+          <div class="feature-indicators" role="group" aria-label="选择功能"></div>
+          <button type="button" class="feature-arrow" data-step="1" aria-controls="feature-slides" aria-label="下一项">→</button>
+          <span class="visually-hidden" role="status"></span>
+        </div>
       </div>
     </section>
 
