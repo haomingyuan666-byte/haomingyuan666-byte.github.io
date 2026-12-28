@@ -1,8 +1,8 @@
-# K 线回放训练器 · 免费版 0.4.0-free
+# K 线回放训练器 · 免费版 0.4.1-free
 
 适用于 64 位 Windows 10 或 Windows 11。安装需要 Microsoft Edge WebView2 Evergreen Runtime，在当前用户下安装无需管理员权限。[Microsoft WebView2 下载](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
 
-1. 安装完成后，从开始菜单打开「K线回放训练器 免费版」，即可进入数据设置和训练工作台。基础免费训练免登录，在「我的」可以登录和管理权益。
+1. 安装向导默认创建桌面图标，可以取消。安装完成后，从桌面或开始菜单打开「K线回放训练器 免费版」。基础免费训练免登录，在「我的」可以登录和管理权益。左上角「通知」可查看公告和账号站内消息。
 2. **加密回放**　在「数据与设置」点击「更新 K 线和合约归档」。归档从 Binance 公开档案下载，完成后可离线训练。耗时取决于网络，安装包不附带行情。[Binance 公开档案](https://github.com/binance/binance-public-data/)
 3. **A 股回放**　先在通达信下载本机历史行情，再到「训练工作台 → 导入 A 股通达信数据」选择含 `vipdoc` 的目录。可读取日线 `.day`、5 分钟线 `.lc5` 或 `.5`、1 分钟线 `.lc1` 或 `.1`。导入回报显示日期、根数和缺口。导入后按实际可用周期选择回放，可选真实规则或「自由训练」。
 4. **复权口径**　当前版统一显示「未复权」。导入时会提示本地除权文件的检查状态。由于前复权价格尚未用真实通达信样本核验，本版暂未提供前复权切换。
@@ -17,7 +17,7 @@
 将安装器和同名 `.exe.sha256` 放在同一文件夹，打开 PowerShell 执行以下命令。输出 `True` 表示哈希一致。
 
 ```powershell
-$installer = '.\ReplayLab-0.4.0-free-windows-x64-setup.exe'
+$installer = '.\ReplayLab-0.4.1-free-windows-x64-setup.exe'
 $actual = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash
 $expected = ((Get-Content -LiteralPath "$installer.sha256" -Raw).Trim() -split '\s+')[0]
 $actual -eq $expected
