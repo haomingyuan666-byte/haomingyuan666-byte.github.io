@@ -1,4 +1,4 @@
-# K 线回放训练器 · 免费版 0.4.2-free
+# K 线回放训练器 · 免费版 0.4.3-free
 
 适用于 64 位 Windows 10 或 Windows 11。安装需要 Microsoft Edge WebView2 Evergreen Runtime，在当前用户下安装无需管理员权限。[Microsoft WebView2 下载](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
 
@@ -17,8 +17,16 @@
 将安装器和同名 `.exe.sha256` 放在同一文件夹，打开 PowerShell 执行以下命令。输出 `True` 表示哈希一致。
 
 ```powershell
-$installer = '.\ReplayLab-0.4.2-free-windows-x64-setup.exe'
+$installer = '.\ReplayLab-0.4.3-free-windows-x64-setup.exe'
 $actual = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash
 $expected = ((Get-Content -LiteralPath "$installer.sha256" -Raw).Trim() -split '\s+')[0]
 $actual -eq $expected
 ```
+
+## 盲练、预设练习与反馈
+
+软件顶部可进入「盲练挑战赛」和「预设练习包」。挑战在每轮提交后才揭晓下一段合成行情，预设题会给出答后解析，两种训练都可在结算页导出成绩图。
+
+「购买价位」可离线查看 Plus 与 Pro 价格。购买取得激活码后，在「我的 → 邀请与兑换」兑换。
+
+遇到异常时从顶部选「一键反馈」。ZIP 保存到本机，可检查其中的脱敏崩溃摘要和诊断信息，再自行发送。
