@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K 线回放训练器帮助中心｜安装、数据导入与复盘 · Hao Studio</title>
+  <meta name="description" content="ReplayLab 常见问题：Windows 安装与校验、历史行情准备、通达信数据导入、双盲训练、成绩单、账户、更新、备份和反馈。">
+  <link rel="canonical" href="https://haostudio.me/replay/faq/">
+  <link rel="stylesheet" href="../replay.css">
+  <link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="site-header"><nav class="wrap nav" aria-label="主导航">
+  <a class="logo" href="/">HAO<span>STUDIO</span></a>
+  <div class="nav-links"><a href="../">训练器下载</a><a href="../guide/">练习指南</a></div>
+</nav></header>
+<main class="reading">
+  <p class="eyebrow">REPLAYLAB　/　Windows 0.4.3-free</p>
+  <h1>K 线回放训练器帮助中心</h1>
+  <p>基础训练免登录。第一次使用，可以先跟着<a href="../guide/">练习指南</a>完成一局。</p>
+  <nav class="links" aria-label="问题分类">
+    <a href="#install">安装与更新</a><a href="#data">数据导入</a><a href="#train">训练与成绩</a><a href="#account">账户与设备</a><a href="#backup">备份与反馈</a>
+  </nav>
+  <section id="install">
+    <h2>安装与更新</h2>
+    <details open><summary>下载后如何确认可以安装？</summary>
+      <p>使用 64 位 Windows 10 或 11。对照<a href="../#release">版本与校验</a>中的 SHA-256，按<a href="../first-run.md">首次使用说明</a>核验安装包。若来源不明、摘要不一致或系统阻止运行，先停止安装并核实来源。</p>
+    </details>
+    <details><summary>安装后打不开怎么办？</summary>
+      <p>从开始菜单打开训练器。确认已安装 Microsoft Edge WebView2 Evergreen Runtime，可从 <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">Microsoft 官网</a>获取。如果仍打不开，请记录版本、系统提示及出错步骤。</p>
+    </details>
+    <details><summary>如何检查更新？下载校验失败怎么办？</summary>
+      <p>在「我的」中检查更新。出现可用版本时，先保存训练备份，再按提示下载并校验。失败时不要运行该文件，重新下载并核对官方校验信息。</p>
+    </details>
+  </section>
+  <section id="data">
+    <h2>历史数据与通达信导入</h2>
+    <details><summary>装好后为什么没有加密行情？</summary>
+      <p>安装包不附行情。新资料目录首次启动会自动下载公开历史归档。到「数据与设置」查看进度，下载失败时检查网络后重试。已有归档可以离线练习。</p>
+    </details>
+    <details><summary>导入 A 股数据该选哪个目录？</summary>
+      <p>只使用有权使用的数据。先在通达信下载本机历史行情，再到「训练工作台 → 导入 A 股通达信数据」，选择包含 <code>vipdoc</code> 的目录。支持日线 <code>.day</code>、5 分钟 <code>.lc5</code> 或 <code>.5</code>、1 分钟 <code>.lc1</code> 或 <code>.1</code>。</p>
+    </details>
+    <details><summary>为什么某个周期不能选，价格和别处也不一样？</summary>
+      <p>核对导入结果里的日期、根数和缺口，补齐需要的周期后重新导入。当前使用未复权价格，暂未提供前复权切换。对照其他图表时请先统一周期和复权方式。</p>
+    </details>
+  </section>
+  <section id="train">
+    <h2>第一次训练与成绩</h2>
+    <details><summary>第一局一定要下单吗？</summary>
+      <p>可以只练观察。行情就绪后点「开第一局」，选好品种和周期，点「开始回放」。先写下观察条件，再点「推进一根」。条件没出现，也可以保持空仓。</p>
+    </details>
+    <details><summary>双盲、盲练挑战赛和预设练习有什么区别？</summary>
+      <p>双盲回放在结算前隐藏品种和日期。顶部「盲练挑战赛」每轮提交后才揭晓下一段合成行情。「预设练习包」提供答后解析。挑战和预设练习均可在结算页导出成绩图。</p>
+    </details>
+    <details><summary>从哪里导出历史局成绩？</summary>
+      <p>打开「历史局」查看成绩单，可导出 CSV 或 JSON。导出文件可能包含多局训练明细，分享前请先检查。少量训练结果不能用来推断未来表现。</p>
+    </details>
+  </section>
+  <section id="account">
+    <h2>账户、设备与试用</h2>
+    <details><summary>没有试用资格还能练吗？</summary>
+      <p>基础免费训练不需要登录或激活。试用是否可领、时长和设备限制请查看「我的」中的实际提示。付费功能与价格可在软件顶部「购买价位」离线查看，也可查看<a href="../pricing/">官网价位表</a>。</p>
+    </details>
+    <details><summary>换电脑后提示设备已满，如何处理？</summary>
+      <p>核对登录邮箱和已绑设备名称。若出现换绑提示，确认旧设备后再按提示释放并绑定新设备。换绑前请另行备份旧电脑的训练记录。</p>
+    </details>
+    <details><summary>激活码填在哪里？</summary>
+      <p>登录后进入「我的 → 邀请与兑换」兑换。请勿将验证码或激活码发送到公开群聊。</p>
+    </details>
+  </section>
+  <section id="backup">
+    <h2>备份与反馈</h2>
+    <details><summary>训练备份与成绩导出有什么区别？</summary>
+      <p>CSV 和 JSON 便于查阅记录。换电脑前请在「我的」导出训练备份，单独保管 ZIP。备份包含已结算训练、关联日志和画线，重新回放还需另备相同版本的行情。导入前先备份目标电脑的记录，核实替换提示后再决定。</p>
+    </details>
+    <details><summary>卸载后本机数据还在吗？</summary>
+      <p>卸载后本机归档、导入缓存和训练记录仍会保留。换机或重装系统前请把备份另存到自己控制的安全位置。</p>
+    </details>
+    <details><summary>怎样反馈问题并保护个人信息？</summary>
+      <p>从顶部选择「一键反馈」，先把反馈 ZIP 保存到本机。检查脱敏崩溃摘要与诊断信息后，再决定是否通过<a href="../#community">官方反馈入口</a>自行提交。说明版本、操作步骤和预期结果即可。不要发送训练备份、私有行情、验证码或密钥。</p>
+    </details>
+  </section>
+</main>
+<footer class="wrap footer"><a href="/">Hao Studio</a><p>仅用于模拟训练，不构成投资建议，不接入实盘。</p></footer>
+</body>
+</html>

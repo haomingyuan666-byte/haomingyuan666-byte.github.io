@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K 线回放怎么练？从第一次开局到双盲复盘 · Hao Studio</title>
+  <meta name="description" content="用 Windows 版 K 线回放训练器完成一次免登录练习。准备历史行情或导入本机通达信数据，逐根推进，使用双盲模式，在历史局查看成绩单。">
+  <link rel="canonical" href="https://haostudio.me/replay/guide/">
+  <link rel="stylesheet" href="../replay.css">
+  <link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header class="site-header"><nav class="wrap nav" aria-label="主导航">
+  <a class="logo" href="/">HAO<span>STUDIO</span></a>
+  <div class="nav-links"><a href="../">训练器下载</a><a href="../#release">版本与校验</a></div>
+</nav></header>
+<main class="reading">
+  <p class="eyebrow">REPLAYLAB　/　入门练习</p>
+  <h1>第一次做 K 线回放，先练什么？</h1>
+  <p>试着只回答一个问题：<strong>下一根 K 线收盘时，价格有没有超过前一根的最高价？</strong>你可以全程不下单。准备一张纸，在推进前记下参照价，练习把当时能看到的事实和事后知道的结果分开。</p>
+  <nav class="links" aria-label="练习步骤"><a href="#data">准备数据</a><a href="#practice">逐根练习</a><a href="#review">双盲复盘</a></nav>
+  <section id="data">
+    <h2>01　选一种历史数据</h2>
+    <p>基础训练免登录。先在 64 位 Windows 10 或 11 安装<a href="../">K 线回放训练器</a>，按自己的数据来源选择一种方式。</p>
+    <p><strong>加密行情</strong>　首次启动会准备公开历史归档。在「数据与设置」查看进度，等行情就绪后点「开第一局」。归档准备好后可以离线练习。</p>
+    <p><strong>A 股行情</strong>　使用有权使用的本机数据。在通达信下载历史行情，再从「训练工作台」打开「导入 A 股通达信数据」，选择含 <code>vipdoc</code> 的目录。核对日期和缺口，选择实际有数据的周期。当前显示未复权价格。</p>
+  </section>
+  <section id="practice">
+    <h2>02　暂停，写下参照价，再推进一根</h2>
+    <p>在开局设置中选好品种和主周期，点「开始回放」。先保持暂停，找到最后一根已经收盘的 K 线，把它的最高价写在纸上。点一次「推进一根」，只比较新一根的收盘价。</p>
+    <aside><strong>合成例子</strong>　上一根最高价为 104。下一根最高到过 105，收盘回到 103。按开头的题目，这次应记「没有超过」。如果刚好收在 104，也不算超过。</aside>
+    <p>重复五次，每次都换成刚收完那根的最高价作参照。忘了提前记录，就给这一行留空。</p>
+  </section>
+  <section id="review">
+    <h2>03　换一段陌生行情，用双盲模式复查</h2>
+    <p>结束本局后，试试在加密回放的开局设置里选随机起点并勾选「双盲」。结算前隐藏品种和日期。沿用同一道题，看看自己是否还会把盘中触及当成收盘超过。</p>
+    <a href="../media/blind.png"><img loading="lazy" src="../media/blind.png" alt="双盲回放使用相对坐标隐藏品种和日期，点击查看大图"></a>
+    <p>回到「历史局」查看成绩单。如果全程没有成交，就看自己的五行记录。数一数有几次在推进前写下了参照价，再挑一次漏记的情况重练。</p>
+  </section>
+  <p class="links"><a href="../">下载训练器</a><a href="../first-run.md">查看安装与校验说明</a><a href="../faq/">帮助中心</a></p>
+</main>
+<footer class="wrap footer"><a href="/">Hao Studio</a><p>仅用于模拟训练，不构成投资建议，不接入实盘。</p></footer>
+</body>
+</html>

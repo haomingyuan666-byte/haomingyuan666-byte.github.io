@@ -1,0 +1,14 @@
+.reading { width:min(820px,100% - 36px); margin:auto; padding:clamp(32px,6vw,78px) 0; overflow-wrap:anywhere }
+.reading h1 { font-size:clamp(2rem,5vw,3.4rem); margin-bottom:1.2rem }
+.reading h2 { font-size:clamp(1.3rem,3vw,1.65rem); margin-bottom:.7rem }
+.reading p { color:var(--muted); margin-bottom:.8rem; line-height:1.85 }
+.reading strong { color:var(--ink) }
+.reading .eyebrow { color:var(--teal); font-weight:700; letter-spacing:.09em }
+.reading section { padding:1.7rem 0; border-top:1px solid var(--line); scroll-margin-top:1rem }
+.reading aside { border-left:3px solid var(--teal); padding:1rem; background:var(--panel) }
+.reading img { margin:1rem 0; border-radius:12px; border:1px solid var(--line) }
+.reading .links { margin:1.5rem 0 }
+.reading details { border-bottom:1px solid var(--line); padding:.8rem 0 }
+.reading summary { cursor:pointer; font-weight:650; padding:.4rem 0 }
+.reading details[open] summary { color:var(--teal) }
+.reading code { color:var(--ink) }
