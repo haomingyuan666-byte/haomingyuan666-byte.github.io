@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f14">
+  <title>How to Keep AI Video Wardrobe Consistent Across Scenes | Hao Studio</title>
+  <meta name="description" content="Keep AI video wardrobe consistent with reusable outfit anchors, a clear change point in the shot list, and reference frames on both sides of the cut.">
+  <link rel="canonical" href="https://haostudio.me/blog/how-to-keep-ai-video-wardrobe-consistent-across-scenes/">
+  <meta property="og:site_name" content="Hao Studio">
+  <meta property="og:title" content="How to Keep AI Video Wardrobe Consistent Across Scenes">
+  <meta property="og:description" content="Keep AI video wardrobe consistent with reusable outfit anchors, a clear change point in the shot list, and reference frames on both sides of the cut.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://haostudio.me/blog/how-to-keep-ai-video-wardrobe-consistent-across-scenes/">
+  <link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Keep AI Video Wardrobe Consistent Across Scenes",
+  "description": "Keep AI video wardrobe consistent with reusable outfit anchors, a clear change point in the shot list, and reference frames on both sides of the cut.",
+  "datePublished": "2026-12-30",
+  "author": {
+    "@type": "Organization",
+    "name": "Hao Studio",
+    "url": "https://haostudio.me"
+  },
+  "mainEntityOfPage": "https://haostudio.me/blog/how-to-keep-ai-video-wardrobe-consistent-across-scenes/"
+}
+</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrap nav-in">
+      <a class="logo" href="https://haostudio.me">Hao <span>Studio</span></a>
+      <div class="nav-links">
+        <a href="https://haostudio.me">Shop</a>
+        <a href="../">Blog</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="wrap article-wrap">
+    <article>
+      <header class="article-header">
+        <a class="back" href="../">← All articles</a>
+        <h1>How to Keep AI Video Wardrobe Consistent Across Scenes</h1>
+        <time datetime="2026-12-30">December 30, 2026</time>
+      </header>
+      <div class="article-body">
+<p>To keep AI video wardrobe consistent across scenes, write a short outfit description that covers garment style, color, distinctive accessories, and how each visible piece is worn. Paste that description verbatim into every prompt that uses the outfit. When the story calls for a change, name the first shot in the new outfit and give it a separate anchor block.</p>
+<p>Keep a frame from the last shot in the old outfit and a frame from the first shot in the new one. Check each frame against its own outfit and then watch the cut. In a 55-second AI short with 12 shots, Hao Studio prepared a character reference card with separate facial and wardrobe anchors and a never-change list. None of the 12 shots was regenerated because of character inconsistency. The workflow below focuses on how to describe, reuse, and check the wardrobe portion.</p>
+<h2>Describe the outfit at the level the camera can show</h2>
+<p>Start with the approved clothing reference and identify what the viewer could recognize again in another scene. Write down the garment style and outline, the approved color, and the visible accessories that matter to the outfit. Add the wearing state. Whether a garment is open or closed, whether a layer is visible, and where an accessory sits can affect continuity even when the model uses the same clothing pieces. Keep the description tied to what you can inspect in a frame.</p>
+<p>For garment style, use the details that help distinguish the approved silhouette. A general description of mood or genre offers little help when reviewing the shape of a collar or the order of layers. For color, use a stable name based on the approved reference. Keep lighting directions with the shot. When a scene changes from flat light to shadow, compare the visible color relationships and construction before concluding that the clothing changed.</p>
+<p>Describe a distinctive accessory by its visible form and position if those details matter to recognition. Record whether it is worn, carried, covered, or removed for the scene. A close shot may show a collar or closure while cropping everything below it. A wider shot may make the layering and outline clearer. Choose anchor details that remain useful across the planned angles and judge only the ones the frame actually reveals.</p>
+<div class="doc"><table><caption>Fields to keep with an approved outfit</caption>
+<thead><tr><th scope="col">Field</th><th scope="col">What to record</th><th scope="col">What to inspect in a frame</th></tr></thead>
+<tbody>
+<tr><td>Garment style</td><td>The approved garment type and distinguishing shape</td><td>Outline, collar, or visible construction</td></tr>
+<tr><td>Color</td><td>The approved color name for each visible piece</td><td>Visible colors and relationships under the scene lighting</td></tr>
+<tr><td>Distinctive accessory</td><td>Its form and position on the character</td><td>Whether it appears in the intended place when visible</td></tr>
+<tr><td>Wearing state</td><td>Closures, layer order, or whether an item is worn or carried</td><td>How the pieces sit during the action</td></tr>
+</tbody></table></div>
+<p>Use the table to decide which words belong in the prompt block. If the approved reference leaves a detail ambiguous, clarify it before asking reviewers to enforce it. Keep the final block short enough to paste as a unit. A reviewer can refer to the approved image for fine detail and use the wording to identify what the shot should preserve.</p>
+<h2>Paste the same outfit block into each applicable shot</h2>
+<p>Save the approved wardrobe wording in a place shared by whoever prepares or reviews the prompts. For a shot that uses the current outfit, paste the block exactly as written. Add the action, framing, and lighting beside it in the shot instructions. If a tight crop shows only part of the outfit, retain the approved block and describe the crop separately. This preserves the clothing description while telling the camera which part of it will appear.</p>
+<p>Before generating a sequence, scan the prompts for clothing words added to the shot description. An action note can accidentally introduce a different wearing state, especially when it describes how the character handles a layer or accessory. If the action changes the outfit for story reasons, record the change in the shot list and approve the revised state. If the action only changes what the viewer can see, keep the outfit wording as it is and specify the framing or obstruction.</p>
+<p>Use the same name for the outfit in your prompt notes and shot list. After approving a take, record which outfit block it used. When several drafts exist, this reference helps the reviewer distinguish a prompt that used earlier wardrobe wording from a take that changed the clothing despite using the approved block. Keep a copy of the actual prompt with the selected footage so the same comparison is available later.</p>
+<h2>Mark the first shot that uses a planned new outfit</h2>
+<p>Find where the story first shows the new outfit and put that shot ID in the shot list. Record the outfit used before the change and assign the new outfit its own reference name and anchor block. On the first shot using the new block, add a note that the change starts there. Point subsequent shots to the new outfit until the story calls for another change. This gives anyone preparing a prompt an explicit wardrobe choice for each part of the sequence.</p>
+<p>Specify which wearing states change and which pieces carry over. If the outfit changes while the viewer is watching, describe the action that reveals the change and keep the approved states available for comparison. If the change happens between scenes, the wardrobe note in the shot list can identify the new state without forcing the camera to show the transition. Review the selected takes in the planned edit order so the boundary matches what the viewer will see.</p>
+<p>If you move or replace the shot where the new outfit first appears, update the boundary reference in the shot list. Check the shots on either side and any later shot that might now show the earlier outfit out of sequence. Keep the original outfit block associated with footage that still uses it. In the edit notes, identify the first visible appearance of the new wardrobe in the current cut so the review follows the revised sequence.</p>
+<h2>Compare a frame on each side of the change</h2>
+<p>Save a readable frame from the outgoing shot and another from the incoming shot. Label each frame with the shot ID and its outfit reference. Compare the outgoing frame with the prior outfit block and the incoming frame with the new one. Then compare the pair for any detail that should carry over, such as an accessory that remains on the character. Mark a detail as obscured if neither frame gives enough evidence to check it.</p>
+<p>Play the cut after checking the stills. A clear frame can show the right closure or layer order even if the detail shifts elsewhere in the take. Record the exact moment where a visible mismatch appears and identify the outfit field that changed. The note gives the next reviewer a point to compare against the approved reference and helps the editor decide whether the take or the cut needs attention.</p>
+<p>Keep the paired frames with the approved wardrobe blocks. When handing off the edit, send the outfit references, the first shot of any planned change, and the frame comparisons that support the selected takes. Use the prompt pack if you need a reusable structure for keeping wardrobe wording available across shot prompts.</p>
+      </div>
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Building a reusable character reference?</h2>
+        <a class="btn" data-money-page href="https://www.creem.io/product/prod_6ztDgfFOknyuvSxs7vQGsj">Get the prompt pack</a>
+      </section>
+    </article>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul>
+        <li><a href="../keep-ai-video-character-consistent/">AI Video Character Consistency Across Shots</a></li>
+        <li><a href="../what-belongs-on-an-ai-character-never-change-list/">What Belongs on an AI Character Never-Change List?</a></li>
+      </ul>
+    </section>
+    <div class="store-cta"><a class="btn ghost" href="https://haostudio.me">Explore the Hao Studio store</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>Hao Studio</span>
+      <a href="https://haostudio.me">Visit the store</a>
+    </div>
+  </footer>
+</body>
+</html>
