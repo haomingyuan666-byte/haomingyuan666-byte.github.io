@@ -1,4 +1,4 @@
-# K 线回放训练器 · 免费版 0.4.3-free
+# K 线回放训练器 · 免费版 0.4.4-free
 
 适用于 64 位 Windows 10 或 Windows 11。安装需要 Microsoft Edge WebView2 Evergreen Runtime，在当前用户下安装无需管理员权限。[Microsoft WebView2 下载](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
 
@@ -17,7 +17,7 @@
 将安装器和同名 `.exe.sha256` 放在同一文件夹，打开 PowerShell 执行以下命令。输出 `True` 表示哈希一致。
 
 ```powershell
-$installer = '.\ReplayLab-0.4.3-free-windows-x64-setup.exe'
+$installer = '.\ReplayLab-0.4.4-free-windows-x64-setup.exe'
 $actual = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash
 $expected = ((Get-Content -LiteralPath "$installer.sha256" -Raw).Trim() -split '\s+')[0]
 $actual -eq $expected
